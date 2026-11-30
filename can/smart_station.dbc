@@ -1,0 +1,96 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_:
+
+
+BO_ 1217 AHT10: 8 Vector__XXX
+ SG_ Temperatura : 0|32@1+ (0.1,-55) [-40|120] "ºC" Vector__XXX
+ SG_ Humidade : 32|32@1+ (0.1,0) [0|100] "%RF" Vector__XXX
+
+BO_ 1218 VL53LO: 5 Vector__XXX
+ SG_ Distancia : 0|16@1+ (1,0) [0|2000] "mm" Vector__XXX
+ SG_ Threshold : 16|16@1+ (1,0) [0|2000] "mm" Vector__XXX
+ SG_ Presenca : 32|8@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1219 ADC: 2 Vector__XXX
+ SG_ ADC_Measure : 0|16@1+ (1,0) [0|4095] "" Vector__XXX
+
+BO_ 3221225472 VECTOR__INDEPENDENT_SIG_MSG: 0 Vector__XXX
+ SG_ Status : 0|8@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1220 RotaryEncoder: 4 Vector__XXX
+ SG_ Counter : 0|16@1- (1,0) [-99|99] "" Vector__XXX
+ SG_ Passos : 16|16@1+ (1,0) [0|100] "" Vector__XXX
+
+BO_ 1221 Game: 5 Vector__XXX
+ SG_ Score : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ PB : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Dificuldade : 32|8@1+ (1,0) [0|2] "" Vector__XXX
+
+BO_ 1222 COMM: 1 Vector__XXX
+ SG_ Modo : 0|8@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1223 LDR: 3 Vector__XXX
+ SG_ LDR_RAW : 0|16@1+ (1,0) [0|4095] "" Vector__XXX
+ SG_ Indice : 16|8@1+ (1,0) [0|9] "" Vector__XXX
+
+BO_ 1224 LEDBAR: 2 Vector__XXX
+ SG_ NumLeds : 0|8@1+ (1,0) [0|10] "" Vector__XXX
+ SG_ Status : 8|8@1+ (1,0) [0|1] "" Vector__XXX
+
+
+
+CM_ BO_ 1217 "AHT10 Sensor -> Temp + Hum - Periódico 500ms
+
+";
+CM_ BO_ 1218 "Sensor Dist. VL53LO -> Distancia + Threshold + Presenca - Periódico 200ms
+";
+CM_ BO_ 1219 "ADC - Periódico 500ms";
+CM_ BO_ 1220 "Rotary Encoder -> Counter + Passos - Periódico 500ms
+";
+CM_ BO_ 1221 "Game -> Score + PB + Dif. -> No evento (game over / novo PB)";
+CM_ BO_ 1222 "Estado da Comunicação (USB/BT) -> No evento de troaca
+";
+CM_ BO_ 1223 "LDR -> Valor LDR + Indice - Periódico 500ms
+";
+CM_ BO_ 1224 "LEDBAR -> NºLeds + Status - Periódico 200ms
+";
+VAL_ 1218 Presenca 0 "LIVRE" 1 "ALVO" ;
+VAL_ 3221225472 Status 0 "SEGURO" 1 "PERIGO" ;
+VAL_ 1221 Dificuldade 0 "Easy" 1 "Normal" 2 "Hard" ;
+VAL_ 1222 Modo 0 "USB" 1 "BT" ;
+VAL_ 1224 Status 0 "SEGURO" 1 "PERIGO" ;
+
